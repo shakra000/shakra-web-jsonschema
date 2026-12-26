@@ -133,6 +133,9 @@
 
   document.getElementById('sample').addEventListener('click', function () {
     input.value = SAMPLE;
+    input.scrollTop = 0;
+    schemaOut.scrollTop = 0;
+    typesOut.scrollTop = 0;
     render();
     input.focus();
   });
