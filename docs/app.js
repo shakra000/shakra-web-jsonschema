@@ -133,11 +133,10 @@
 
   document.getElementById('sample').addEventListener('click', function () {
     input.value = SAMPLE;
+    render();
     input.scrollTop = 0;
     schemaOut.scrollTop = 0;
     typesOut.scrollTop = 0;
-    render();
-    input.focus();
   });
 
   document.getElementById('clear').addEventListener('click', function () {
