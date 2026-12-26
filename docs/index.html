@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON sample to schema and TypeScript · Shakra</title>
+<meta name="description" content="Paste one JSON sample, get a JSON Schema and TypeScript types for it. Useful for the JSON an AI chat hands you. Runs in the browser, no account, no cookies.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <p class="print-title">Shakra · JSON sample to schema and TypeScript · github.com/shakra000/shakra-web-jsonschema</p>
+  <h1>JSON sample to schema and TypeScript</h1>
+  <p class="lede">You have one JSON sample: an API reply, or the answer an AI chat gave you. To use it in code you need the shape written down. Paste it here and get a JSON Schema to validate with, and TypeScript types to compile against, both built from the sample in front of you.</p>
+  <p class="lede ar" lang="ar" dir="rtl">عندك عيّنة JSON وحدة: رد من API، أو جواب من شات ذكاء اصطناعي. لتستعملها بالكود بدك الشكل مكتوب. الصقها هون وبتاخد JSON Schema تتحقق فيها، وTypeScript types تشتغل عليها، التنين مبنيين على العيّنة اللي عندك.</p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="Paste a JSON sample">
+      <h2>1. Paste one JSON sample</h2>
+      <label class="field-label" for="input">Nothing leaves this tab</label>
+      <textarea id="input" spellcheck="false" dir="ltr" placeholder="Paste a JSON object or array, exactly as it arrived."></textarea>
+      <div class="toolbar">
+        <button type="button" class="primary" id="sample">Try it with a sample</button>
+        <button type="button" class="ghost" id="clear">Clear</button>
+      </div>
+      <div class="controls">
+        <label class="field" for="rootname">
+          <span class="vlabel">Name for the root type</span>
+          <input id="rootname" type="text" value="Response" spellcheck="false">
+        </label>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card result-col" aria-label="The schema and the types">
+      <div class="result-head">
+        <h2>What the sample says</h2>
+        <p id="summary" class="summary">Nothing pasted yet.</p>
+      </div>
+
+      <div class="redacted">
+        <h2>2. JSON Schema</h2>
+        <label class="field-label" for="schema">Validate the next reply against this</label>
+        <textarea id="schema" spellcheck="false" dir="ltr" readonly></textarea>
+        <pre class="print-out" id="schema-print"></pre>
+        <div class="toolbar">
+          <button type="button" class="primary" id="copy-schema" disabled>Copy the schema</button>
+        </div>
+      </div>
+
+      <div class="redacted">
+        <h2>3. TypeScript</h2>
+        <label class="field-label" for="types">Paste into your project</label>
+        <textarea id="types" spellcheck="false" dir="ltr" readonly></textarea>
+        <pre class="print-out" id="types-print"></pre>
+        <div class="toolbar">
+          <button type="button" class="primary" id="copy-types" disabled>Copy the types</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card limits">
+    <h2>What this does not do</h2>
+    <ul>
+      <li>One sample is <strong>not a specification</strong>. A field that happened to be missing is marked required nowhere, a field that was <code>null</code> this time is typed <code>null</code>, and a field that was a number could be a string tomorrow. Read the result as "the shape of this reply", not "the rule for every reply".</li>
+      <li><code>required</code> means <strong>present in this sample</strong>. For an array of objects it is the keys that were in every element, which is the only thing one sample can tell you.</li>
+      <li>It does not add formats, patterns, enums or limits: no <code>format: email</code>, no <code>maxLength</code>, no "one of these three values". Those are decisions about your data, not something to guess from one example.</li>
+      <li>Empty arrays and empty objects come out as <code>{}</code>, because there was nothing inside to describe.</li>
+      <li>The page parses with the browser's JSON parser, so integers above 2^53 lose precision. Check big IDs before trusting the type.</li>
+      <li>Nothing is uploaded and there are no cookies: the work runs in this tab, and the only network call on this page is the visit counter in the footer.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No cookies, no personal data. Visits: <span id="visits">&mdash;</span>.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="schema.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("visits");
+  if (!el || !window.fetch) return;
+  fetch("https://abacus.jasoncameron.dev/hit/shakra-tools/shakra-web-jsonschema", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && typeof data.value === "number") el.textContent = data.value; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
